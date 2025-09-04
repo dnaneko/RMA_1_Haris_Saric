@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <!-- Toolbar / AppBar at the top -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/white"
+        app:titleCentered="true"
+        app:titleTextColor="@android:color/black"
+        android:elevation="4dp"/>
+
+    <LinearLayout
+        android:id="@+id/resultPanel"
+        android:layout_below="@id/topAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@android:color/white"
+        android:layout_margin="8dp"
+        android:layout_marginTop="16dp">
+
+        <TextView
+            android:id="@+id/textViewInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textSize="18sp"
+            android:textColor="#777"
+            android:text=""
+            android:paddingBottom="4dp"/>
+
+        <TextView
+            android:id="@+id/textViewResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:text="0"
+            android:paddingBottom="8dp"/>
+
+        <!-- History toggle chevron -->
+        <ImageButton
+            android:id="@+id/buttonToggleHistory"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/arrow_down_float"
+            android:contentDescription="Show History"
+            app:tint="@android:color/black" />
+    </LinearLayout>
+
+    <!-- Calculator Grid -->
+    <GridLayout
+        android:id="@+id/calculatorGrid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:columnCount="4"
+        android:rowCount="5"
+        android:padding="12dp"
+        android:useDefaultMargins="true"
+        android:background="@android:color/white"
+        android:elevation="8dp">
+
+        <!-- Functions -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonSqrt"
+            style="@style/CalcButton.Function"
+            android:text="√"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonSquare"
+            style="@style/CalcButton.Function"
+            android:text="x²"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonSin"
+            style="@style/CalcButton.Function"
+            android:text="sin"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCos"
+            style="@style/CalcButton.Function"
+            android:text="cos"/>
+
+        <!-- Digits & Operators -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button7"
+            style="@style/CalcButton.Digit"
+            android:text="7"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button8"
+            style="@style/CalcButton.Digit"
+            android:text="8"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button9"
+            style="@style/CalcButton.Digit"
+            android:text="9"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonDiv"
+            style="@style/CalcButton.Operator"
+            android:text="÷"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button4"
+            style="@style/CalcButton.Digit"
+            android:text="4"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button5"
+            style="@style/CalcButton.Digit"
+            android:text="5"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button6"
+            style="@style/CalcButton.Digit"
+            android:text="6"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonMul"
+            style="@style/CalcButton.Operator"
+            android:text="×"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button1"
+            style="@style/CalcButton.Digit"
+            android:text="1"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button2"
+            style="@style/CalcButton.Digit"
+            android:text="2"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button3"
+            style="@style/CalcButton.Digit"
+            android:text="3"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonSub"
+            style="@style/CalcButton.Operator"
+            android:text="-"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button0"
+            style="@style/CalcButton.Digit"
+            android:text="0"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonClear"
+            style="@style/CalcButton.Clear"
+            android:text="DEL"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonEquals"
+            style="@style/CalcButton.Equals"
+            android:text="="/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonAdd"
+            style="@style/CalcButton.Operator"
+            android:text="+"/>
+    </GridLayout>
+
+    <!-- History sliding panel -->
+    <FrameLayout
+        android:id="@+id/historyPanel"
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:layout_alignParentBottom="true"
+        android:background="@android:color/white"
+        android:visibility="gone"
+        android:elevation="12dp"
+        android:padding="12dp">
+
+        <!-- Placeholder when no history -->
+        <TextView
+            android:id="@+id/textViewEmptyHistory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="No calculations yet!"
+            android:textSize="16sp"
+            android:textColor="#000"
+            android:visibility="gone"/>
+
+        <ListView
+            android:id="@+id/listViewHistory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@android:color/darker_gray"
+            android:dividerHeight="1dp"
+            android:padding="4dp"/>
+    </FrameLayout>
+
+</RelativeLayout>
